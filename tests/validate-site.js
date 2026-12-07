@@ -162,6 +162,10 @@ assert(/code: 'CF023'[^\n]*unit: 'PKT'/.test(html), 'CF023 must be sold per pack
 assert(html.includes('image/optimized/CF023 sotong redam cut 1kg冷冻切块鱿鱼/frozen-sotong-main.jpg'), 'CF023 must use its updated photo folder');
 assert(!html.includes("code: 'CF004'"), 'CF004 must be replaced by CF023');
 assert(html.includes('image/optimized/CF002 cuttlefish冰鲜鱿鱼/cuttlefish-detail-2.jpg'), 'CF002 must show its new carton detail photo');
+assert(html.includes("'包点与点心': 'Buns'"), 'Bun category label must read "Buns"');
+assert(html.includes("'包点与点心': 'Pau'"), 'Bun category Malay label must read "Pau"');
+assert(html.includes("'包点与点心': '包点'"), 'Bun category Chinese label must read "包点"');
+assert(!/Dim Sum/i.test(html), 'Dim Sum must no longer appear in the catalogue');
 assert(html.includes('const productName = (product)'), 'Localized product name helper is missing');
 assert(html.includes('escapeHtml(productName(product))'), 'Product cards must render the localized name');
 
