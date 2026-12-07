@@ -157,6 +157,11 @@ assert(!html.includes("code: 'TP003'"), 'TP003 must stay delisted');
 assert(/code: 'B003'[^\n]*brand: 'OBASAN'/.test(html), 'B003 brand must be OBASAN');
 assert(/code: 'CS003'[^\n]*brand: 'WILLING'/.test(html), 'CS003 brand must be WILLING');
 assert(/code: 'CF014'[^\n]*brand: 'LHF'/.test(html), 'CF014 brand must be LHF');
+assert(/code: 'CF023'[^\n]*zh: '冷冻切块鱿鱼 1kg'/.test(html), 'CF023 must be listed as the 1kg frozen cut squid');
+assert(/code: 'CF023'[^\n]*unit: 'PKT'/.test(html), 'CF023 must be sold per packet');
+assert(html.includes('image/optimized/CF023 sotong redam cut 1kg冷冻切块鱿鱼/frozen-sotong-main.jpg'), 'CF023 must use its updated photo folder');
+assert(!html.includes("code: 'CF004'"), 'CF004 must be replaced by CF023');
+assert(html.includes('image/optimized/CF002 cuttlefish冰鲜鱿鱼/cuttlefish-detail-2.jpg'), 'CF002 must show its new carton detail photo');
 assert(html.includes('const productName = (product)'), 'Localized product name helper is missing');
 assert(html.includes('escapeHtml(productName(product))'), 'Product cards must render the localized name');
 
