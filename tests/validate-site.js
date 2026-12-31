@@ -160,6 +160,7 @@ assert(/code: 'CF014'[^\n]*brand: 'LHF'/.test(html), 'CF014 brand must be LHF');
 assert(/code: 'CF023'[^\n]*zh: '冷冻切块鱿鱼 1kg'/.test(html), 'CF023 must be listed as the 1kg frozen cut squid');
 assert(/code: 'CF023'[^\n]*unit: 'PKT'/.test(html), 'CF023 must be sold per packet');
 assert(html.includes('image/optimized/CF023 sotong redam cut 1kg冷冻切块鱿鱼/frozen-sotong-main.jpg'), 'CF023 must use its updated photo folder');
+assert(!html.includes('frozen-sotong-1.jpg'), 'CF023 has a single updated main photo; the removed detail must not be referenced');
 assert(!html.includes("code: 'CF004'"), 'CF004 must be replaced by CF023');
 assert(html.includes('image/optimized/CF002 cuttlefish冰鲜鱿鱼/cuttlefish-detail-2.jpg'), 'CF002 must show its new carton detail photo');
 assert(html.includes("'包点与点心': 'Buns'"), 'Bun category label must read "Buns"');
